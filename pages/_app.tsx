@@ -21,8 +21,8 @@ import getAllStories from '@/lib/storyblok/stories/helpers/getAllStories';
 import '@/css/globals.css';
 
 // Core Layout Components
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/[Header]/Header';
+import Footer from '@/components/layout/[Footer]/Footer';
 
 // Storyblok Blok Components
 import Page from '@/components/storyblok/bloks/[Page]/Page';
