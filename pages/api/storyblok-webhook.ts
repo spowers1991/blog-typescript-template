@@ -1,3 +1,4 @@
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { buffer } from 'micro';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
@@ -8,19 +9,29 @@ export const config = {
   },
 };
 
-export default async function handler(req, res) {
+type Payload = {
+  action: string;
+  full_slug: string;
+};
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Only POST requests allowed' });
   }
 
   const buf = await buffer(req);
-  const payload = JSON.parse(buf.toString());
+  let payload: Payload;
+
+  try {
+    payload = JSON.parse(buf.toString());
+  } catch {
+    return res.status(400).json({ message: 'Invalid JSON payload' });
+  }
 
   if (payload.action === 'published' || payload.action === 'updated') {
     const pathToRevalidate = `/${payload.full_slug}`;
- 
+
     try {
-      // Trigger revalidation
       const response = await fetch(`${apiUrl}/api/revalidate`, {
         method: 'POST',
         headers: {
@@ -36,7 +47,7 @@ export default async function handler(req, res) {
 
       return res.status(200).json({ message: 'Success' });
     } catch (err) {
-     // console.error('Error triggering revalidation:', err);
+      // console.error('Error triggering revalidation:', err);
       return res.status(500).json({ message: 'Error triggering revalidation' });
     }
   }

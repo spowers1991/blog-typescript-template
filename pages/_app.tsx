@@ -21,17 +21,23 @@ import getAllStories from '@/lib/storyblok/stories/helpers/getAllStories';
 import '@/css/globals.css';
 
 // Core Layout Components
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/[Header]/Header';
+import Footer from '@/components/layout/[Footer]/Footer';
 
 // Storyblok Blok Components
 import Page from '@/components/storyblok/bloks/[Page]/Page';
 import Teaser from '@/components/storyblok/bloks/[Teaser]/Teaser';
+import FullWidthImage from '@/components/storyblok/bloks/[FullWidthImage]/FullWidthImage';
+import ContentContainer from '@/components/storyblok/bloks/[ContentContainer]/ContentContainer';
+import Swiper from '@/components/storyblok/bloks/[Swiper]/Swiper';
 
 // Storyblok Components to pass to the API ( technical_name | componentName )
 const components = {
   page: Page,
   teaser: Teaser,
+  FullWidthImage: FullWidthImage,
+  ContentContainer: ContentContainer,
+  swiper: Swiper,
 };
 
 storyblokInit({

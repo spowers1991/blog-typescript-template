@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FC } from 'react'; 
-import Meta from "@/components/seo/Meta";
+import Meta from "@/components/seo/[Head]/Meta";
 
 const NotFound: FC = () => {
 

@@ -1,6 +1,6 @@
 import { Metadata } from "@/lib/seo/types/Metadata";
 import { getMetaData } from '@/lib/seo/helpers/getMetaData';
-import Meta from "@/components/seo/Meta";
+import Meta from "@/components/seo/[Head]/Meta";
 import { Story } from "@/lib/storyblok/stories/types/Story";
 import { StoryblokComponent } from "@storyblok/react";
 import { GetStaticPropsContext } from "next";
