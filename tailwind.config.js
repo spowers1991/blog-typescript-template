@@ -1,6 +1,5 @@
-import type { Config } from 'tailwindcss'
-
-const config: Config = {
+/** @type {import('tailwindcss').Config} */
+const config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,7 +8,7 @@ const config: Config = {
   ],
   theme: {
     fontFamily: {
-      'inter': ['inter']
+      inter: ['inter'],
     },
     extend: {
       backgroundImage: {
@@ -19,10 +18,11 @@ const config: Config = {
       },
       screens: {
         '3xl': '1700px',
-        'xxl': '2500px'
+        xxl: '2500px',
       },
     },
   },
   plugins: [],
-}
-export default config
+};
+
+module.exports = config;

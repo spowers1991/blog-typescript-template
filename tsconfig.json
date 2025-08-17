@@ -34,7 +34,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts"
-, "components/storyblok/plugins/storyblok-rich-text-react-renderer/RichText.jsx", "next.config.js", "lib/storyblok/stories/actions/generatePageData.js"  ],
+, "components/storyblok/plugins/storyblok-rich-text-react-renderer/RichText.tsx", "next.config.js", "lib/storyblok/stories/actions/generatePageData.ts", "tailwind.config.ts", "postcss.config.js"  ],
   "exclude": [
     "node_modules"
   ]
